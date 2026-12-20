@@ -1,0 +1,17 @@
+/* Values from DESIGN.md. Components use these names, never raw values. */
+:root {
+  --want: #5CC8FF; --watching: #A78BFF; --down: #FFC93C; --done: #4FD08A; --ink: #131315;
+  --bg: #FFFFFF; --s1: #F6F3F3; --s2: #ECE6E6; --line: #CFC6C6; --text: #131315; --muted: #5C565A;
+  --primary: #D41C26; --on-primary: #FFFFFF; --link: #C4141E; --scrim: #13131580;
+  --shadow: 0 8px 20px #13131566;
+  --display: "Dela Gothic One", "Yu Gothic UI", sans-serif; --body: "M PLUS 2 Variable", "Yu Gothic UI", "Segoe UI", sans-serif;
+  --r-small: 6px; --r-poster: 10px; --r-control: 12px; --r-sheet: 20px;
+  --instant: 80ms; --quick: 160ms; --standard: 240ms; --scene: 400ms; --showcase: 600ms;
+  --enter: cubic-bezier(.05, .7, .1, 1); --exit: cubic-bezier(.3, 0, .8, .15); --move: cubic-bezier(.2, 0, 0, 1);
+  color-scheme: light;
+}
+:root[data-theme=dark] {
+  --bg: #131315; --s1: #1D1D21; --s2: #2B2B31; --line: #4A4A54; --text: #F6F4F4; --muted: #B7B3BA;
+  --primary: #E5252F; --link: #FF7276; --scrim: #050506A6; --shadow: 0 8px 20px #05050699;
+  color-scheme: dark;
+}

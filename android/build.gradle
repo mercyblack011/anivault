@@ -1,0 +1,39 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath 'com.google.gms:google-services:4.5.0'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}
+
+// One build-tools version for the app and every Capacitor plugin
+subprojects {
+    ['com.android.application', 'com.android.library'].each { id -> plugins.withId(id) { android.buildToolsVersion = '37.0.0' } }
+}
+
+// The filesystem plugin asks for a Java 21 installation. The Java that runs this build does the same job: the output stays Java 21.
+project(':capacitor-filesystem') {
+    afterEvaluate { kotlin.jvmToolchain(Integer.parseInt(JavaVersion.current().majorVersion)) }
+}

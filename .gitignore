@@ -1,0 +1,8 @@
+node_modules
+dist
+release
+server/api/config.php
+android/keystore/
+private/
+__pycache__/
+*.log

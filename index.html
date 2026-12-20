@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AniVault</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+/* Shown before any script runs. Removed by main.tsx as soon as the library is on screen. */
+html { background: #131315; }
+#boot { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 28px; background: #131315; transition: opacity 160ms linear; }
+#boot.out { opacity: 0; pointer-events: none; }
+#boot img { width: 200px; height: 220px; display: block; transform: translateX(12px); } /* centres the name; the sword sticks out */
+#boot i { display: block; width: 160px; height: 4px; border-radius: 2px; background: #4A4A54; overflow: hidden; }
+#boot i::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 2px; background: #E5252F; animation: boot 1200ms cubic-bezier(.2, 0, 0, 1) infinite; }
+@keyframes boot { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; width: 100%; } }
+</style>
+<link rel="icon" href="/src/assets/logo/tile.png"></head><body><div id="boot" role="status" aria-label="Opening AniVault"><img src="/src/assets/logo/splash.png" alt=""><i></i></div><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>
